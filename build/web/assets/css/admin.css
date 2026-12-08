@@ -1,0 +1,23 @@
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Be Vietnam Pro",Arial,sans-serif}
+body{background:#EAF0EB;color:#22382C}
+.admin-layout{display:flex;min-height:100vh}
+.admin-sidebar{width:250px;background:#22382C;color:#fff;padding:24px 0;position:fixed;top:0;left:0;bottom:0}
+.admin-sidebar h2{padding:0 24px 24px;font-size:20px;letter-spacing:1px;border-bottom:1px solid rgba(255,255,255,.15)}
+.admin-sidebar nav{display:flex;flex-direction:column;margin-top:16px}
+.admin-sidebar nav a{color:#D9E6DD;text-decoration:none;padding:14px 24px;font-size:15px}
+.admin-sidebar nav a:hover{background:#2E4B3A;color:#fff;border-left:4px solid #fff}
+.admin-content{flex:1;margin-left:250px;padding:32px 40px}
+.admin-content h1{font-size:28px;margin-bottom:24px}
+.admin-content h2{font-size:20px;margin:32px 0 16px}
+.admin-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.admin-card{background:#fff;border-radius:20px;padding:24px;box-shadow:0 8px 24px rgba(34,56,44,.08)}
+.admin-card h3{font-size:15px;color:#6B7F71;margin-bottom:8px}
+.admin-card p{font-size:28px;font-weight:700;color:#2E4B3A}
+.admin-table{width:100%;background:#fff;border-radius:16px;overflow:hidden;border-collapse:collapse;box-shadow:0 8px 24px rgba(34,56,44,.08)}
+.admin-table th{background:#2E4B3A;color:#fff;padding:14px 16px;text-align:left;font-size:14px}
+.admin-table td{padding:14px 16px;border-bottom:1px solid #EAF0EB;font-size:14px}
+.admin-table tr:last-child td{border-bottom:none}
+.admin-table a{color:#2E4B3A;font-weight:600;text-decoration:none}
+.btn-dark{background:#2E4B3A;color:#fff;border:none;padding:10px 20px;border-radius:12px;cursor:pointer}
+.btn-danger{background:#C0392B;color:#fff;border:none;padding:10px 20px;border-radius:12px;cursor:pointer}
+input,select,textarea{padding:10px 14px;border:1px solid #D9E6DD;border-radius:12px;font-size:14px}
