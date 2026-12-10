@@ -19,7 +19,7 @@
           <p style="color:red;font-weight:700">Hết hàng</p>
           <button class="btn-pink" disabled style="opacity:.5;cursor:not-allowed">Hết hàng</button>
         </c:if>
-        <button class="fav-btn" data-id="${p.id}" onclick="toggleFavorite(${p.id}, this)">Yêu thích</button>
+        <button class="fav-btn" data-id="${p.id}" onclick="toggleFavorite(${p.id}, this)">♡</button>
       </div>
     </div>
   </c:forEach>

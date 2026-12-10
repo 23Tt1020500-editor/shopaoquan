@@ -30,7 +30,7 @@ if(!favs || favs.length === 0){
     html += '<div class="info"><h3><a href="/shopaoquan/product-detail?id=' + id + '">' + name + '</a></h3>';
     html += '<p class="price">' + price + '</p>';
     html += '<button class="btn-pink" data-id="' + id + '" data-name="' + name + '" data-price="' + priceNum + '" data-image="' + img + '" onclick="addFavToCart(this)">Thêm vào giỏ</button> ';
-    html += '<button onclick="removeFav(' + i + ')">Bỏ yêu thích</button>';
+    html += '<button class="fav-btn active" onclick="removeFav(' + i + ')">♥</button>';
     html += '</div></div>';
   }
   list.innerHTML = html;

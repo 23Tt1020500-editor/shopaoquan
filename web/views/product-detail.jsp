@@ -15,16 +15,17 @@
     <p>${product.description}</p>
     <label>Chọn size</label>
     <select id="size" style="padding:10px 16px;border-radius:12px">
-      <option value="S" ${product.stockS <= 0 ? 'disabled' : ''}>S - Còn ${product.stockS}</option>
-      <option value="M" ${product.stockM <= 0 ? 'disabled' : ''}>M - Còn ${product.stockM}</option>
-      <option value="L" ${product.stockL <= 0 ? 'disabled' : ''} selected>L - Còn ${product.stockL}</option>
-      <option value="XL" ${product.stockXl <= 0 ? 'disabled' : ''}>XL - Còn ${product.stockXl}</option>
-      <option value="XXL" ${product.stockXxl <= 0 ? 'disabled' : ''}>XXL - Còn ${product.stockXxl}</option>
+      <option value="S" ${product.stockS <= 0 ? 'disabled' : ''}>S</option>
+      <option value="M" ${product.stockM <= 0 ? 'disabled' : ''}>M</option>
+      <option value="L" ${product.stockL <= 0 ? 'disabled' : ''} selected>L</option>
+      <option value="XL" ${product.stockXl <= 0 ? 'disabled' : ''}>XL</option>
+      <option value="XXL" ${product.stockXxl <= 0 ? 'disabled' : ''}>XXL</option>
     </select>
     <p>Tổng còn: ${product.stock} sản phẩm</p>
-    <div style="display:flex;gap:12px;margin-top:16px">
+    <div style="display:flex;gap:12px;margin-top:16px;align-items:center">
       <button class="btn-pink" onclick="addToCart(${product.id}, '${product.name}', ${product.price}, '${pageContext.request.contextPath}/assets/images/${product.image}', document.getElementById('size').value)">Thêm vào giỏ</button>
       <button class="btn-pink" style="background:#22382C" onclick="buyNow()">Mua ngay</button>
+      <button class="fav-btn" data-id="${product.id}" data-name="${product.name}" data-price="${product.price}" data-image="${pageContext.request.contextPath}/assets/images/${product.image}" onclick="toggleFavorite(${product.id}, this)">♡</button>
     </div>
     <h3 style="margin-top:24px">Bảng kích thước size</h3>
     <c:if test="${product.categoryId == 3}">

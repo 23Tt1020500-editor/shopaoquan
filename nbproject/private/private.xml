@@ -63,6 +63,22 @@
             <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/ReturnOrderServlet.java</file>
             <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/ChatPageServlet.java</file>
             <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/views/chat.jsp</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/Shipment.java</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/AdminShipmentServlet.java</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/admin/shipments.jsp</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/AdminReturnServlet.java</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/admin/returns.jsp</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/model/OrderStatusHistory.java</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/data/dao/OrderHistory.java</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/model/Notification.java</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/data/dao/NotificationHelper.java</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/NotificationServlet.java</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/views/notifications.jsp</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/model/ChatMessage.java</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/OutfitServlet.java</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/views/outfit.jsp</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/Dockerfile</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/start.sh</file>
         </group>
     </open-files>
 </project-private>

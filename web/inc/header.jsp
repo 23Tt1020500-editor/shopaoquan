@@ -1,6 +1,11 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@taglib prefix="c" uri="jakarta.tags.core"%>
 <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/style.css">
+<style>
+.fav-btn{width:38px;height:38px;border-radius:50%;border:1px solid #ddd;background:#fff;font-size:20px;line-height:1;cursor:pointer;color:#999;display:inline-flex;align-items:center;justify-content:center;transition:all .2s ease;padding:0}
+.fav-btn:hover{border-color:#E53935;color:#E53935}
+.fav-btn.active{color:#E53935;border-color:#E53935;background:#FDECEA}
+</style>
 <%
   int unreadNoti = 0;
   if (session.getAttribute("userId") != null) {
@@ -17,7 +22,7 @@
 <header style="background:#2E4B3A;color:#fff">
   <div style="max-width:1200px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:20px;flex-wrap:wrap">
     <a href="${pageContext.request.contextPath}/home" style="color:#fff;text-decoration:none;font-size:22px;font-weight:800">Shop Áo Quần</a>
-    <nav style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;flex:1">
+    <nav style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;flex:1;font-size:14px">
       <a href="${pageContext.request.contextPath}/home" style="color:#fff;text-decoration:none">Trang chủ</a>
       <a href="${pageContext.request.contextPath}/views/favorites.jsp" style="color:#fff;text-decoration:none">SP yêu thích</a>
       <a href="${pageContext.request.contextPath}/my-orders" style="color:#fff;text-decoration:none">Đơn hàng</a>
@@ -32,7 +37,7 @@
     <div style="display:flex;gap:16px;align-items:center">
       <c:choose>
         <c:when test="${not empty sessionScope.userId}">
-          <span>Xin chào, ${sessionScope.userName}</span>
+          <a href="${pageContext.request.contextPath}/profile" style="color:#fff;text-decoration:none">Xin chào, ${sessionScope.userName}</a>
           <a href="${pageContext.request.contextPath}/logout" style="color:#fff;text-decoration:none">Đăng xuất</a>
         </c:when>
         <c:otherwise>
@@ -106,13 +111,20 @@
     var favs = getFavs();
     var idx = -1;
     for (var i = 0; i < favs.length; i++) { if (favs[i].id == id) { idx = i; break; } }
+    var isHeart = btn && btn.classList && btn.classList.contains('fav-btn');
     if (idx >= 0) {
       favs.splice(idx, 1);
-      if (btn) btn.textContent = 'Yêu thích';
+      if (btn) {
+        if (isHeart) { btn.textContent = '♡'; btn.classList.remove('active'); }
+        else { btn.textContent = 'Yêu thích'; }
+      }
       favToast('Đã bỏ yêu thích');
     } else {
       favs.push(d);
-      if (btn) btn.textContent = 'Đã yêu thích';
+      if (btn) {
+        if (isHeart) { btn.textContent = '♥'; btn.classList.add('active'); }
+        else { btn.textContent = 'Đã yêu thích'; }
+      }
       favToast('Đã yêu thích');
     }
     saveFavs(favs);
@@ -121,10 +133,10 @@
     var favs = getFavs();
     var ids = {};
     favs.forEach(function(f){ ids[f.id] = true; });
-    var btns = document.querySelectorAll('[onclick*="toggleFavorite"]');
+    var btns = document.querySelectorAll('.fav-btn[onclick*="toggleFavorite"]');
     btns.forEach(function(b) {
       var m = (b.getAttribute('onclick') || '').match(/toggleFavorite\((\d+)/);
-      if (m && ids[m[1]]) b.textContent = 'Đã yêu thích';
+      if (m && ids[m[1]]) { b.textContent = '♥'; b.classList.add('active'); }
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', markFavs);
