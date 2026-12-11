@@ -23,11 +23,14 @@
       </c:if>
       <c:forEach var="m" items="${messages}">
         <c:choose>
-          <c:when test="${m[0] == 'Admin'}">
+          <c:when test="${m[0] == 'Admin' || m[0] == 'AI'}">
             <div style="display:flex;justify-content:flex-start;margin:8px 0">
               <div style="background:#fff;border-radius:16px 16px 16px 4px;padding:10px 14px;max-width:75%;box-shadow:0 1px 4px rgba(0,0,0,.08)">
                 <div style="font-size:12px;color:#2E4B3A;font-weight:700;margin-bottom:2px">Shop</div>
-                <c:out value="${m[1]}"/>
+                <c:choose>
+                  <c:when test="${m[0] == 'AI'}">${m[1]}</c:when>
+                  <c:otherwise><c:out value="${m[1]}"/></c:otherwise>
+                </c:choose>
                 <c:if test="${not empty m[2]}">
                   <c:choose>
                     <c:when test="${m[3] == 'image'}"><br><img src="${pageContext.request.contextPath}/assets/chat/${m[2]}" style="max-width:100%;border-radius:12px;margin-top:6px"></c:when>

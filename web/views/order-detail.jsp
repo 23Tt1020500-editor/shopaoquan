@@ -38,13 +38,18 @@
     <c:forEach var="d" items="${details}">
       <c:set var="sub" value="${sub + d.price * d.qty}"/>
     </c:forEach>
-    <table style="width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;margin-top:16px">
+    <c:if test="${order.status == 'Đã giao'}">
+      <h3 id="danhgia" style="margin-top:20px">Đánh giá sản phẩm</h3>
+      <p style="color:#666;font-size:14px">Bạn đã nhận hàng rồi, hãy đánh giá sản phẩm để shop cải thiện nhé.</p>
+    </c:if>
+    <table id="danhgia" style="width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;margin-top:16px">
       <tr style="background:#2E4B3A;color:#fff">
         <th style="padding:12px;text-align:left">Sản phẩm</th>
         <th style="padding:12px">Size</th>
         <th style="padding:12px">Giá</th>
         <th style="padding:12px">SL</th>
         <th style="padding:12px">Thành tiền</th>
+        <c:if test="${order.status == 'Đã giao'}"><th style="padding:12px">Đánh giá</th></c:if>
       </tr>
       <c:forEach var="d" items="${details}">
         <tr>
@@ -53,6 +58,13 @@
           <td style="padding:12px;text-align:right"><fmt:formatNumber value="${d.price}" pattern="#,##0"/>đ</td>
           <td style="padding:12px;text-align:center">${d.qty}</td>
           <td style="padding:12px;text-align:right"><fmt:formatNumber value="${d.price * d.qty}" pattern="#,##0"/>đ</td>
+          <c:if test="${order.status == 'Đã giao'}">
+            <td style="padding:12px;text-align:center">
+              <c:if test="${not empty d.productId}">
+                <a href="${pageContext.request.contextPath}/product-detail?id=${d.productId}" style="display:inline-block;background:#2E4B3A;color:#fff;text-decoration:none;padding:8px 16px;border-radius:999px;font-weight:700;font-size:13px">Đánh giá</a>
+              </c:if>
+            </td>
+          </c:if>
         </tr>
       </c:forEach>
     </table>

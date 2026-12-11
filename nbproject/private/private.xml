@@ -79,6 +79,11 @@
             <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/views/outfit.jsp</file>
             <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/Dockerfile</file>
             <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/start.sh</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/ProfileServlet.java</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/views/profile.jsp</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/ForgotPasswordServlet.java</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/views/forgot-password.jsp</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/AIAssistant.java</file>
         </group>
     </open-files>
 </project-private>

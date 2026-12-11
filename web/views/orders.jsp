@@ -21,7 +21,7 @@
         <td style="white-space:nowrap">
           <a href="${pageContext.request.contextPath}/order-detail?id=${o.id}">Chi tiết</a>
           <c:if test="${o.status == 'Chờ xác nhận'}"> | <a href="${pageContext.request.contextPath}/cancel-order?id=${o.id}">Hủy đơn</a></c:if>
-          <c:if test="${o.status == 'Đã giao'}"> | <a href="${pageContext.request.contextPath}/order-detail?id=${o.id}">Hoàn hàng</a></c:if>
+          <c:if test="${o.status == 'Đã giao'}"> | <a href="${pageContext.request.contextPath}/order-detail?id=${o.id}#danhgia">Đánh giá</a> | <a href="${pageContext.request.contextPath}/order-detail?id=${o.id}">Hoàn hàng</a></c:if>
         </td>
       </tr>
     </c:forEach>

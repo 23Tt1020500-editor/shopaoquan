@@ -24,6 +24,15 @@
     <a href="${pageContext.request.contextPath}/home" style="color:#fff;text-decoration:none;font-size:22px;font-weight:800">Shop Áo Quần</a>
     <nav style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;flex:1;font-size:14px">
       <a href="${pageContext.request.contextPath}/home" style="color:#fff;text-decoration:none">Trang chủ</a>
+      <div style="position:relative;display:inline-block">
+        <a id="header-cat-btn" href="javascript:void(0)" onclick="toggleHeaderCatMenu(event)" style="color:#fff;text-decoration:none">Danh mục ▾</a>
+        <div id="header-cat-menu" style="display:none;position:absolute;top:130%;left:0;background:#fff;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.20);min-width:220px;overflow:hidden;z-index:100">
+          <a href="${pageContext.request.contextPath}/home" style="display:block;padding:10px 16px;color:#2E4B3A;text-decoration:none;font-weight:700">Tất cả</a>
+          <c:forEach var="c" items="${categories}">
+            <a href="${pageContext.request.contextPath}/home?category=${c.id}" style="display:block;padding:10px 16px;color:#2E4B3A;text-decoration:none">${c.name}</a>
+          </c:forEach>
+        </div>
+      </div>
       <a href="${pageContext.request.contextPath}/views/favorites.jsp" style="color:#fff;text-decoration:none">SP yêu thích</a>
       <a href="${pageContext.request.contextPath}/my-orders" style="color:#fff;text-decoration:none">Đơn hàng</a>
       <a href="${pageContext.request.contextPath}/chat-page" style="color:#fff;text-decoration:none">Chat với shop</a>
@@ -49,6 +58,17 @@
     </div>
   </div>
 </header>
+<script>
+function toggleHeaderCatMenu(e) {
+  e.stopPropagation();
+  var m = document.getElementById('header-cat-menu');
+  if (m) m.style.display = (m.style.display === 'block') ? 'none' : 'block';
+}
+document.addEventListener('click', function() {
+  var m = document.getElementById('header-cat-menu');
+  if (m) m.style.display = 'none';
+});
+</script>
 <script>
   window.isLoggedIn = ${not empty sessionScope.userId};
   window.currentUserId = ${empty sessionScope.userId ? 'null' : sessionScope.userId};

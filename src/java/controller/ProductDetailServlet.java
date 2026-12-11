@@ -8,6 +8,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
 import model.Product;
+import model.Review;
 
 @WebServlet("/product-detail")
 public class ProductDetailServlet extends HttpServlet {
@@ -19,8 +20,9 @@ public class ProductDetailServlet extends HttpServlet {
     int id = 0;
     try { id = Integer.parseInt(req.getParameter("id")); } catch (Exception ignored) {}
     Product product = null;
-    List<String> reviews = new ArrayList<>();
+    List<Review> reviews = new ArrayList<>();
     boolean canReview = false;
+    Review myReview = null;
     try (Connection con = Database.getConnection()) {
       PreparedStatement ps = con.prepareStatement("SELECT * FROM products WHERE id=?");
       ps.setInt(1, id);
@@ -41,10 +43,18 @@ public class ProductDetailServlet extends HttpServlet {
         product.setStockXxl(rs.getInt("stock_xxl"));
       }
       PreparedStatement pr = con.prepareStatement(
-        "SELECT rating, comment FROM reviews WHERE product_id=? ORDER BY id DESC");
+        "SELECT r.rating, r.comment, r.image, r.video, u.name AS user_name FROM reviews r LEFT JOIN users u ON u.id = r.user_id WHERE r.product_id=? ORDER BY r.id DESC");
       pr.setInt(1, id);
       ResultSet rr = pr.executeQuery();
-      while (rr.next()) reviews.add(rr.getInt("rating") + " sao - " + rr.getString("comment"));
+      while (rr.next()) {
+        Review r = new Review();
+        r.setRating(rr.getInt("rating"));
+        r.setComment(rr.getString("comment"));
+        r.setImage(rr.getString("image"));
+        r.setVideo(rr.getString("video"));
+        r.setUserName(rr.getString("user_name"));
+        reviews.add(r);
+      }
       if (userId != null) {
         PreparedStatement pc = con.prepareStatement(
           "SELECT COUNT(*) FROM orders o JOIN order_details d ON o.id=d.order_id " +
@@ -53,6 +63,19 @@ public class ProductDetailServlet extends HttpServlet {
         pc.setInt(2, id);
         ResultSet rc = pc.executeQuery();
         if (rc.next() && rc.getInt(1) > 0) canReview = true;
+        PreparedStatement pm = con.prepareStatement(
+          "SELECT id, rating, comment, image, video FROM reviews WHERE product_id=? AND user_id=?");
+        pm.setInt(1, id);
+        pm.setInt(2, userId);
+        ResultSet rm = pm.executeQuery();
+        if (rm.next()) {
+          myReview = new Review();
+          myReview.setId(rm.getInt("id"));
+          myReview.setRating(rm.getInt("rating"));
+          myReview.setComment(rm.getString("comment"));
+          myReview.setImage(rm.getString("image"));
+          myReview.setVideo(rm.getString("video"));
+        }
       }
     } catch (Exception e) {
       throw new ServletException(e);
@@ -64,6 +87,7 @@ public class ProductDetailServlet extends HttpServlet {
     req.setAttribute("product", product);
     req.setAttribute("reviews", reviews);
     req.setAttribute("canReview", canReview);
+    req.setAttribute("myReview", myReview);
     req.getRequestDispatcher("/views/product-detail.jsp").forward(req, resp);
   }
 }

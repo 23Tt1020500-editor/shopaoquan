@@ -51,23 +51,68 @@
   </div>
 </div>
 <div style="padding:0 40px 40px">
-  <h2>Đánh giá sản phẩm</h2>
-  <c:if test="${empty reviews}"><p>Chưa có đánh giá nào.</p></c:if>
+  <h2 style="margin-bottom:4px">Đánh giá sản phẩm</h2>
+  <c:if test="${empty reviews}">
+    <p style="color:#666">Chưa có đánh giá nào. Hãy là người đầu tiên đánh giá sản phẩm này nhé.</p>
+  </c:if>
   <c:forEach var="r" items="${reviews}">
-    <p>${r}</p>
+    <div style="background:#fff;border-radius:16px;padding:16px 20px;margin-top:12px;box-shadow:0 2px 10px rgba(0,0,0,.05);max-width:720px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <div style="font-weight:700"><c:out value="${not empty r.userName ? r.userName : 'Khách hàng'}"/></div>
+        <div style="font-size:15px">
+          <c:forEach begin="1" end="5" var="s">
+            <c:choose>
+              <c:when test="${s <= r.rating}"><span style="color:#F5A623">★</span></c:when>
+              <c:otherwise><span style="color:#ddd">★</span></c:otherwise>
+            </c:choose>
+          </c:forEach>
+        </div>
+      </div>
+      <c:if test="${not empty r.comment}">
+        <p style="margin:10px 0 0"><c:out value="${r.comment}"/></p>
+      </c:if>
+      <c:if test="${not empty r.image}">
+        <img src="${pageContext.request.contextPath}/assets/reviews/${r.image}" style="max-width:220px;border-radius:12px;margin-top:10px">
+      </c:if>
+      <c:if test="${not empty r.video}">
+        <video src="${pageContext.request.contextPath}/assets/reviews/${r.video}" controls style="max-width:320px;border-radius:12px;margin-top:10px;display:block"></video>
+      </c:if>
+    </div>
   </c:forEach>
   <c:if test="${canReview}">
-    <form action="${pageContext.request.contextPath}/review" method="post" style="max-width:560px">
+    <form action="${pageContext.request.contextPath}/review" method="post" enctype="multipart/form-data" style="background:#fff;border-radius:16px;padding:20px 24px;margin-top:20px;box-shadow:0 4px 16px rgba(0,0,0,.06);max-width:560px">
+      <h3 style="margin-top:0">${not empty myReview ? 'Sửa đánh giá của bạn' : 'Viết đánh giá của bạn'}</h3>
+      <c:if test="${not empty myReview}">
+        <p style="color:#666;font-size:14px;margin-top:0">Bạn đã đánh giá sản phẩm này rồi, bạn có thể sửa lại đánh giá của mình bên dưới.</p>
+      </c:if>
       <input type="hidden" name="productId" value="${product.id}">
-      <label>Đánh giá của bạn</label>
-      <select name="rating"><option value="5">5 sao</option><option value="4">4 sao</option><option value="3">3 sao</option><option value="2">2 sao</option><option value="1">1 sao</option></select>
-      <label>Nhận xét</label>
-      <textarea name="comment" rows="3" placeholder="Viết nhận xét của bạn..."></textarea>
-      <button class="btn-pink" type="submit">Gửi đánh giá</button>
+      <label style="font-weight:700;display:block;margin-bottom:6px">Đánh giá của bạn</label>
+      <select name="rating" style="width:100%;padding:10px;border:1px solid #DCE8DE;border-radius:12px;margin-bottom:12px">
+        <option value="5" ${myReview.rating == 5 ? 'selected' : ''}>5 sao - Rất hài lòng</option>
+        <option value="4" ${myReview.rating == 4 ? 'selected' : ''}>4 sao - Hài lòng</option>
+        <option value="3" ${myReview.rating == 3 ? 'selected' : ''}>3 sao - Bình thường</option>
+        <option value="2" ${myReview.rating == 2 ? 'selected' : ''}>2 sao - Không hài lòng</option>
+        <option value="1" ${myReview.rating == 1 ? 'selected' : ''}>1 sao - Rất tệ</option>
+      </select>
+      <label style="font-weight:700;display:block;margin-bottom:6px">Nhận xét</label>
+      <textarea name="comment" rows="3" placeholder="Viết nhận xét của bạn..." style="width:100%;padding:10px;border:1px solid #DCE8DE;border-radius:12px;margin-bottom:12px"><c:out value="${myReview.comment}"/></textarea>
+      <label style="font-weight:700;display:block;margin-bottom:6px">Ảnh feedback (không bắt buộc)</label>
+      <c:if test="${not empty myReview.image}">
+        <img src="${pageContext.request.contextPath}/assets/reviews/${myReview.image}" style="max-width:140px;border-radius:12px;margin-bottom:8px;display:block">
+        <p style="color:#666;font-size:13px;margin:0 0 8px">Để trống nếu muốn giữ ảnh cũ, chọn ảnh mới để thay.</p>
+      </c:if>
+      <input type="file" name="reviewImage" accept="image/*" style="width:100%;padding:10px;border:1px solid #DCE8DE;border-radius:12px;margin-bottom:12px">
+      <label style="font-weight:700;display:block;margin-bottom:6px">Video feedback (không bắt buộc)</label>
+      <c:if test="${not empty myReview.video}">
+        <video src="${pageContext.request.contextPath}/assets/reviews/${myReview.video}" controls style="max-width:220px;border-radius:12px;margin-bottom:8px;display:block"></video>
+        <p style="color:#666;font-size:13px;margin:0 0 8px">Để trống nếu muốn giữ video cũ, chọn video mới để thay.</p>
+      </c:if>
+      <input type="file" name="reviewVideo" accept="video/*" style="width:100%;padding:10px;border:1px solid #DCE8DE;border-radius:12px;margin-bottom:16px">
+      <button class="btn-pink" type="submit" style="padding:12px 28px">${not empty myReview ? 'Cập nhật đánh giá' : 'Gửi đánh giá'}</button>
     </form>
   </c:if>
   <c:if test="${!canReview}">
-    <p>Bạn chỉ có thể đánh giá sau khi đơn hàng giao thành công nhé.</p>
+    <p style="color:#666;margin-top:16px">Bạn chỉ có thể đánh giá sau khi đơn hàng giao thành công nhé.</p>
   </c:if>
 </div>
 <jsp:include page="/inc/footer.jsp"/>

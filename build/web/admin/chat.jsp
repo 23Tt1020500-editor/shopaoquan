@@ -24,30 +24,65 @@
       <c:otherwise>
         <div style="padding:14px 20px;border-bottom:1px solid #E5E7EB;background:#2E4B3A;color:#fff">
           <b>${selectedName}</b> <span style="font-size:13px;opacity:.8">· Khách hàng</span>
+          <div style="font-size:12px;opacity:.85;margin-top:2px">Trợ lý AI đang trả lời thay bạn những câu đơn giản — bạn vẫn có thể nhắn tiếp bất cứ lúc nào.</div>
         </div>
         <div style="flex:1;padding:20px;background:#EAF0EB;overflow:auto">
           <c:forEach var="m" items="${messages}">
-            <div style="display:flex;justify-content:${m.sender == 'Admin' ? 'flex-end' : 'flex-start'};margin-bottom:12px">
-              <div style="max-width:70%;padding:10px 14px;border-radius:16px;background:${m.sender == 'Admin' ? '#2E4B3A' : '#fff'};color:${m.sender == 'Admin' ? '#fff' : '#111'};box-shadow:0 2px 6px rgba(0,0,0,.08)">
-                <c:if test="${not empty m.message}">
-                  <div>${m.message}</div>
-                </c:if>
-                <c:if test="${not empty m.productName}">
-                  <div style="font-size:12px;opacity:.75;margin-top:4px">[SP: ${m.productName}]</div>
-                </c:if>
-                <c:if test="${not empty m.attachment}">
-                  <c:choose>
-                    <c:when test="${m.attachmentType == 'video'}">
-                      <video src="${pageContext.request.contextPath}/assets/chat/${m.attachment}" controls style="max-width:100%;border-radius:12px;margin-top:6px"></video>
-                    </c:when>
-                    <c:otherwise>
-                      <img src="${pageContext.request.contextPath}/assets/chat/${m.attachment}" style="max-width:100%;border-radius:12px;margin-top:6px">
-                    </c:otherwise>
-                  </c:choose>
-                </c:if>
-                <div style="font-size:11px;opacity:.7;margin-top:4px"><fmt:formatDate value="${m.createdAt}" pattern="dd/MM/yyyy HH:mm"/></div>
-              </div>
-            </div>
+            <c:choose>
+              <c:when test="${m.sender == 'AI'}">
+                <div style="display:flex;justify-content:flex-end;margin-bottom:12px">
+                  <div style="max-width:70%;padding:10px 14px;border-radius:16px;background:#EDE9FE;color:#111;box-shadow:0 2px 6px rgba(0,0,0,.08);border:1px solid #C7D2FE">
+                    <div style="font-size:12px;font-weight:700;color:#6D28D9;margin-bottom:4px">Trợ lý AI — trả lời thay bạn</div>
+                    <c:if test="${not empty m.message}">
+                      <div>${m.message}</div>
+                    </c:if>
+                    <c:if test="${not empty m.productName}">
+                      <div style="font-size:12px;opacity:.75;margin-top:4px">[SP: ${m.productName}]</div>
+                    </c:if>
+                    <c:if test="${not empty m.attachment}">
+                      <c:choose>
+                        <c:when test="${m.attachmentType == 'video'}">
+                          <video src="${pageContext.request.contextPath}/assets/chat/${m.attachment}" controls style="max-width:100%;border-radius:12px;margin-top:6px"></video>
+                        </c:when>
+                        <c:otherwise>
+                          <img src="${pageContext.request.contextPath}/assets/chat/${m.attachment}" style="max-width:100%;border-radius:12px;margin-top:6px">
+                        </c:otherwise>
+                      </c:choose>
+                    </c:if>
+                    <div style="font-size:11px;opacity:.7;margin-top:4px"><fmt:formatDate value="${m.createdAt}" pattern="dd/MM/yyyy HH:mm"/></div>
+                  </div>
+                </div>
+              </c:when>
+              <c:otherwise>
+                <div style="display:flex;justify-content:${m.sender == 'Admin' ? 'flex-end' : 'flex-start'};margin-bottom:12px">
+                  <div style="max-width:70%;padding:10px 14px;border-radius:16px;background:${m.sender == 'Admin' ? '#2E4B3A' : '#fff'};color:${m.sender == 'Admin' ? '#fff' : '#111'};box-shadow:0 2px 6px rgba(0,0,0,.08)">
+                    <c:if test="${m.sender == 'Admin'}">
+                      <div style="font-size:12px;font-weight:700;opacity:.85;margin-bottom:4px">Bạn</div>
+                    </c:if>
+                    <c:if test="${m.sender == 'Khach'}">
+                      <div style="font-size:12px;font-weight:700;opacity:.7;margin-bottom:4px">${selectedName}</div>
+                    </c:if>
+                    <c:if test="${not empty m.message}">
+                      <div>${m.message}</div>
+                    </c:if>
+                    <c:if test="${not empty m.productName}">
+                      <div style="font-size:12px;opacity:.75;margin-top:4px">[SP: ${m.productName}]</div>
+                    </c:if>
+                    <c:if test="${not empty m.attachment}">
+                      <c:choose>
+                        <c:when test="${m.attachmentType == 'video'}">
+                          <video src="${pageContext.request.contextPath}/assets/chat/${m.attachment}" controls style="max-width:100%;border-radius:12px;margin-top:6px"></video>
+                        </c:when>
+                        <c:otherwise>
+                          <img src="${pageContext.request.contextPath}/assets/chat/${m.attachment}" style="max-width:100%;border-radius:12px;margin-top:6px">
+                        </c:otherwise>
+                      </c:choose>
+                    </c:if>
+                    <div style="font-size:11px;opacity:.7;margin-top:4px"><fmt:formatDate value="${m.createdAt}" pattern="dd/MM/yyyy HH:mm"/></div>
+                  </div>
+                </div>
+              </c:otherwise>
+            </c:choose>
           </c:forEach>
           <c:if test="${empty messages}">
             <p style="color:#666;text-align:center">Chưa có tin nhắn nào.</p>
