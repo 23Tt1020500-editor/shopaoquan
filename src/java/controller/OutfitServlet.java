@@ -47,9 +47,9 @@ public class OutfitServlet extends HttpServlet {
   @Override
   protected void doGet(HttpServletRequest req, HttpServletResponse resp)
       throws ServletException, IOException {
-    String occasion = req.getParameter("occasion");
-    String budgetParam = req.getParameter("budget");
-    String size = req.getParameter("size");
+    String occasion = req.getParameter("occasion");//day
+    String budgetParam = req.getParameter("budget");//
+    String size = req.getParameter("size");//
     if (size == null || size.isEmpty()) size = "M";
     int budgetMax = 0;
     try { if (budgetParam != null) budgetMax = Integer.parseInt(budgetParam); } catch (Exception e) {}

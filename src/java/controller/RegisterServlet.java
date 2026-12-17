@@ -12,14 +12,14 @@ public class RegisterServlet extends HttpServlet {
   @Override
   protected void doGet(HttpServletRequest req, HttpServletResponse resp)
       throws ServletException, IOException {
-    req.getRequestDispatcher("/views/register.jsp").forward(req, resp);
+    req.getRequestDispatcher("/views/register.jsp").forward(req, resp);//chixem
   }
 
   @Override
   protected void doPost(HttpServletRequest req, HttpServletResponse resp)
       throws ServletException, IOException {
     req.setCharacterEncoding("UTF-8");
-    String name = req.getParameter("name");
+    String name = req.getParameter("name");//day
     String email = req.getParameter("email");
     String phone = req.getParameter("phone");
     String password = req.getParameter("password");

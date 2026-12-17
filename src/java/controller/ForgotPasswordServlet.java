@@ -16,7 +16,7 @@ public class ForgotPasswordServlet extends HttpServlet {
 
   @Override
   protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-    req.getRequestDispatcher("/views/forgot-password.jsp").forward(req, resp);
+    req.getRequestDispatcher("/views/forgot-password.jsp").forward(req, resp);//chixem
   }
 
   @Override
@@ -26,7 +26,7 @@ public class ForgotPasswordServlet extends HttpServlet {
     if (action == null) action = "verify";
 
     if ("reset".equals(action)) {
-      String email = req.getParameter("email");
+      String email = req.getParameter("email");//day
       String nw = req.getParameter("newPass");
       String cf = req.getParameter("confirmPass");
       if (email == null) email = "";

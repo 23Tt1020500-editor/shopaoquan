@@ -24,9 +24,9 @@ public class AdminCategoryServlet extends HttpServlet {
       resp.sendRedirect(req.getContextPath() + "/login");
       return;
     }
-    String action = req.getParameter("action");
+    String action = req.getParameter("action");//day
     if ("delete".equals(action)) {
-      String idStr = req.getParameter("id");
+      String idStr = req.getParameter("id");//day
       if (idStr != null) {
         try (Connection c = Database.getConnection()) {
           int id = Integer.parseInt(idStr);
@@ -78,7 +78,7 @@ public class AdminCategoryServlet extends HttpServlet {
       resp.sendRedirect(req.getContextPath() + "/login");
       return;
     }
-    String name = req.getParameter("name");
+    String name = req.getParameter("name");//day
     if (name != null && !name.trim().isEmpty()) {
       try (Connection c = Database.getConnection();
            PreparedStatement p = c.prepareStatement("INSERT INTO categories (name) VALUES (?)")) {

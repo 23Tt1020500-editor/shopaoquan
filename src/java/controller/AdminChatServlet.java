@@ -27,7 +27,7 @@ public class AdminChatServlet extends HttpServlet {
       resp.sendRedirect(req.getContextPath() + "/login");
       return;
     }
-    String userIdParam = req.getParameter("userId");
+    String userIdParam = req.getParameter("userId");//day
     Integer selectedUserId = null;
     try { if (userIdParam != null) selectedUserId = Integer.parseInt(userIdParam); } catch (Exception e) {}
     List<Map<String, Object>> customers = new ArrayList<>();
@@ -100,8 +100,8 @@ public class AdminChatServlet extends HttpServlet {
       resp.sendRedirect(req.getContextPath() + "/login");
       return;
     }
-    int userId = Integer.parseInt(req.getParameter("userId"));
-    String message = req.getParameter("message");
+    int userId = Integer.parseInt(req.getParameter("userId"));//day
+    String message = req.getParameter("message");//day
     String fileName = null;
     String fileType = null;
     try {

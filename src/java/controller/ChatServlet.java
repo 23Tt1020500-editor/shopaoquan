@@ -34,18 +34,18 @@ public class ChatServlet extends HttpServlet {
             userId = Integer.parseInt(uidObj.toString());
         }
 
-        String message = req.getParameter("message");
+        String message = req.getParameter("message");//nhapnd
         if (message == null) {
             message = "";
         }
         message = message.trim();
 
-        String productName = req.getParameter("productName");
+        String productName = req.getParameter("productName");//nhantensp
         if (productName == null) {
             productName = req.getParameter("product");
         }
         if (productName == null) {
-            productName = req.getParameter("product_name");
+            productName = req.getParameter("product_name");//
         }
         if (productName == null) {
             productName = "";

@@ -18,7 +18,7 @@ public class ProductDetailServlet extends HttpServlet {
     HttpSession session = req.getSession(false);
     Integer userId = session != null ? (Integer) session.getAttribute("userId") : null;
     int id = 0;
-    try { id = Integer.parseInt(req.getParameter("id")); } catch (Exception ignored) {}
+    try { id = Integer.parseInt(req.getParameter("id")); } catch (Exception ignored) {}//day
     Product product = null;
     List<Review> reviews = new ArrayList<>();
     boolean canReview = false;

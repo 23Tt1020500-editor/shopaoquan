@@ -15,7 +15,7 @@ public class CancelOrderServlet extends HttpServlet {
     HttpSession session = req.getSession(false);
     Integer userId = session != null ? (Integer) session.getAttribute("userId") : null;
     int id = 0;
-    try { id = Integer.parseInt(req.getParameter("id")); } catch (Exception ignored) {}
+    try { id = Integer.parseInt(req.getParameter("id")); } catch (Exception ignored) {}//day
     try (Connection con = Database.getConnection()) {
       PreparedStatement ps = con.prepareStatement(
         "UPDATE orders SET status='Đã hủy' WHERE id=? AND user_id=? AND status='Chờ xác nhận'");

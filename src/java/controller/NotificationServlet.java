@@ -16,7 +16,7 @@ public class NotificationServlet extends HttpServlet {
   protected void doGet(HttpServletRequest req, HttpServletResponse resp)
       throws ServletException, IOException {
     HttpSession session = req.getSession(false);
-    Integer userId = session == null ? null : (Integer) session.getAttribute("userId");
+    Integer userId = session == null ? null : (Integer) session.getAttribute("userId");//day
     if (userId == null) {
       resp.sendRedirect(req.getContextPath() + "/login");
       return;

@@ -37,7 +37,7 @@ public class AdminProductServlet extends HttpServlet {
   @Override
   protected void doPost(HttpServletRequest req, HttpServletResponse resp)
       throws ServletException, IOException {
-    String id = req.getParameter("id");
+    String id = req.getParameter("id");//day
     if (id != null) {
       try (Connection con = Database.getConnection()) {
         PreparedStatement ps = con.prepareStatement("DELETE FROM products WHERE id=?");

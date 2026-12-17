@@ -23,7 +23,7 @@ public class AdminOrderServlet extends HttpServlet {
       resp.sendRedirect(req.getContextPath() + "/login");
       return;
     }
-    String filterStatus = req.getParameter("status");
+    String filterStatus = req.getParameter("status");//day
     String filterDate = req.getParameter("date");
     String filterCode = req.getParameter("code");
     List<Order> list = new ArrayList<>();
@@ -88,8 +88,8 @@ public class AdminOrderServlet extends HttpServlet {
     }
     String adminName = session.getAttribute("userName") == null ? "Admin" : (String) session.getAttribute("userName");
     int orderId = Integer.parseInt(req.getParameter("orderId"));
-    String newStatus = req.getParameter("status");
-    String reason = req.getParameter("reason");
+    String newStatus = req.getParameter("status");//day
+    String reason = req.getParameter("reason");//day
     try (Connection con = Database.getConnection()) {
       String oldStatus = null;
       int customerId = 0;

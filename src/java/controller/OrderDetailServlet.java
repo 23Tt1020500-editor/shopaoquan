@@ -24,7 +24,7 @@ public class OrderDetailServlet extends HttpServlet {
       resp.sendRedirect(req.getContextPath() + "/login");
       return;
     }
-    String id = req.getParameter("id");
+    String id = req.getParameter("id");//day
     Order order = null;
     List<OrderDetail> details = new ArrayList<>();
     try (Connection con = Database.getConnection()) {

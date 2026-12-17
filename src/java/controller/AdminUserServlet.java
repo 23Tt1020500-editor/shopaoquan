@@ -14,8 +14,8 @@ public class AdminUserServlet extends HttpServlet {
   @Override
   protected void doGet(HttpServletRequest req, HttpServletResponse resp)
       throws ServletException, IOException {
-    String action = req.getParameter("action");
-    String id = req.getParameter("id");
+    String action = req.getParameter("action");//day
+    String id = req.getParameter("id");//day
     HttpSession session = req.getSession(false);
     Integer adminId = session != null ? (Integer) session.getAttribute("userId") : null;
     if (action != null && id != null) {

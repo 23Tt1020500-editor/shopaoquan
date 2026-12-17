@@ -33,10 +33,10 @@ public class ReturnOrderServlet extends HttpServlet {
       return;
     }
     int userId = (Integer) session.getAttribute("userId");
-    String id = req.getParameter("id");
-    String reason = req.getParameter("returnReason");
-    String bank = req.getParameter("returnBank");
-    String account = req.getParameter("returnAccount");
+    String id = req.getParameter("id");//day
+    String reason = req.getParameter("returnReason");//day
+    String bank = req.getParameter("returnBank");//day
+    String account = req.getParameter("returnAccount");//day
     String image = null;
     String video = null;
     try {

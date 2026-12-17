@@ -19,7 +19,7 @@ public class ChatPageServlet extends HttpServlet {
       resp.sendRedirect(req.getContextPath() + "/login");
       return;
     }
-    int userId = (Integer) session.getAttribute("userId");
+    int userId = (Integer) session.getAttribute("userId");//day
     List<String[]> messages = new ArrayList<>();
     try (Connection con = Database.getConnection();
          PreparedStatement ps = con.prepareStatement(

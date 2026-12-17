@@ -76,10 +76,10 @@ public class ProfileServlet extends HttpServlet {
 
     try (Connection c = Database.getConnection()) {
       if ("address".equals(action)) {
-        String name = trim(req.getParameter("addrName"));
-        String phone = trim(req.getParameter("addrPhone"));
-        String addr = trim(req.getParameter("addrText"));
-        String addrIdStr = req.getParameter("addrId");
+        String name = trim(req.getParameter("addrName"));//luuten
+        String phone = trim(req.getParameter("addrPhone"));//so
+        String addr = trim(req.getParameter("addrText"));//nhandcgiaohang
+        String addrIdStr = req.getParameter("addrId");//nhaniddcdaluu
         if (addr.isEmpty()) {
           resp.sendRedirect(req.getContextPath() + "/profile?err=addrempty");
           return;

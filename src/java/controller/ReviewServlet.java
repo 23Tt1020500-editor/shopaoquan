@@ -20,9 +20,9 @@ public class ReviewServlet extends HttpServlet {
     Integer userId = session != null ? (Integer) session.getAttribute("userId") : null;
     int productId = 0;
     int rating = 5;
-    try { productId = Integer.parseInt(req.getParameter("productId")); } catch (Exception ignored) {}
-    try { rating = Integer.parseInt(req.getParameter("rating")); } catch (Exception ignored) {}
-    String comment = req.getParameter("comment");
+    try { productId = Integer.parseInt(req.getParameter("productId")); } catch (Exception ignored) {}//
+    try { rating = Integer.parseInt(req.getParameter("rating")); } catch (Exception ignored) {}//
+    String comment = req.getParameter("comment");//
     if (userId == null) {
       resp.sendRedirect(req.getContextPath() + "/views/login.jsp");
       return;

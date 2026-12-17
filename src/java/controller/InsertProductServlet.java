@@ -38,15 +38,15 @@ public class InsertProductServlet extends HttpServlet {
   protected void doPost(HttpServletRequest req, HttpServletResponse resp)
       throws ServletException, IOException {
     req.setCharacterEncoding("UTF-8");
-    String name = req.getParameter("name");
+    String name = req.getParameter("name");//day
     int price = 0;
-    try { price = Integer.parseInt(req.getParameter("price")); } catch (Exception e) {}
-    String description = req.getParameter("description");
+    try { price = Integer.parseInt(req.getParameter("price")); } catch (Exception e) {}//day
+    String description = req.getParameter("description");//day
     int categoryId = 1;
-    try { categoryId = Integer.parseInt(req.getParameter("categoryId")); } catch (Exception e) {}
+    try { categoryId = Integer.parseInt(req.getParameter("categoryId")); } catch (Exception e) {}//day
     int stock = 10;
-    try { stock = Integer.parseInt(req.getParameter("stock")); } catch (Exception e) {}
-    String image = req.getParameter("image");
+    try { stock = Integer.parseInt(req.getParameter("stock")); } catch (Exception e) {}//day
+    String image = req.getParameter("image");//day
     if (image == null) image = "";
     try {
       Part part = req.getPart("imageFile");

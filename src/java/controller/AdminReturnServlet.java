@@ -67,11 +67,11 @@ public class AdminReturnServlet extends HttpServlet {
       return;
     }
     String adminName = session.getAttribute("userName") == null ? "Admin" : (String) session.getAttribute("userName");
-    int orderId = Integer.parseInt(req.getParameter("orderId"));
-    String action = req.getParameter("action");
-    String adminNote = req.getParameter("adminNote");
+    int orderId = Integer.parseInt(req.getParameter("orderId"));//day
+    String action = req.getParameter("action");//
+    String adminNote = req.getParameter("adminNote");//
     int refundAmount = 0;
-    try { refundAmount = Integer.parseInt(req.getParameter("refundAmount")); } catch (Exception e) {}
+    try { refundAmount = Integer.parseInt(req.getParameter("refundAmount")); } catch (Exception e) {}//
     try (Connection con = Database.getConnection()) {
       String oldStatus = null;
       int customerId = 0;

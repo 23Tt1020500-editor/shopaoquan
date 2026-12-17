@@ -53,15 +53,15 @@ public class CheckoutServlet extends HttpServlet {
       throws ServletException, IOException {
     HttpSession session = req.getSession(false);
     Integer userId = session != null ? (Integer) session.getAttribute("userId") : null;
-    String name = req.getParameter("name");
+    String name = req.getParameter("name");//ten
     if (name == null || name.trim().isEmpty()) name = req.getParameter("fullname");
-    String phone = req.getParameter("phone");
-    String address = req.getParameter("address");
-    String payment = req.getParameter("payment");
-    String saveAddress = req.getParameter("saveAddress");
+    String phone = req.getParameter("phone");//so
+    String address = req.getParameter("address");//dc
+    String payment = req.getParameter("payment");//thanhtoan
+    String saveAddress = req.getParameter("saveAddress");//tichchonluudc
 
     int subtotal = parseInt(req.getParameter("subtotal"), 0);
-    String voucherCode = req.getParameter("voucherCode");
+    String voucherCode = req.getParameter("voucherCode");//voucher
     int discount = 0;
     int ship = (subtotal >= 500000 || subtotal == 0) ? 0 : 30000;
     if (voucherCode != null && !voucherCode.trim().isEmpty()) {

@@ -14,13 +14,13 @@ public class LoginServlet extends HttpServlet {
   @Override
   protected void doGet(HttpServletRequest req, HttpServletResponse resp)
       throws ServletException, IOException {
-    req.getRequestDispatcher("/views/login.jsp").forward(req, resp);
+    req.getRequestDispatcher("/views/login.jsp").forward(req, resp);//chixem
   }
 
   @Override
   protected void doPost(HttpServletRequest req, HttpServletResponse resp)
       throws ServletException, IOException {
-    String email = req.getParameter("email");
+    String email = req.getParameter("email");//day
     String password = req.getParameter("password");
     String remember = req.getParameter("remember");
     try (Connection con = Database.getConnection()) {

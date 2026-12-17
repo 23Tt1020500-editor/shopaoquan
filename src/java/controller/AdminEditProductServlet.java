@@ -15,7 +15,7 @@ public class AdminEditProductServlet extends HttpServlet {
   @Override
   protected void doGet(HttpServletRequest req, HttpServletResponse resp)
       throws ServletException, IOException {
-    int id = Integer.parseInt(req.getParameter("id"));
+    int id = Integer.parseInt(req.getParameter("id"));//day
     Product p = null;
     List<Category> categories = new ArrayList<>();
     try (Connection con = Database.getConnection()) {
@@ -50,16 +50,16 @@ public class AdminEditProductServlet extends HttpServlet {
   @Override
   protected void doPost(HttpServletRequest req, HttpServletResponse resp)
       throws ServletException, IOException {
-    int id = Integer.parseInt(req.getParameter("id"));
+    int id = Integer.parseInt(req.getParameter("id"));//day
     try (Connection con = Database.getConnection()) {
       PreparedStatement ps = con.prepareStatement(
         "UPDATE products SET name=?, price=?, image=?, description=?, category_id=?, stock=? WHERE id=?");
-      ps.setString(1, req.getParameter("name"));
-      ps.setInt(2, Integer.parseInt(req.getParameter("price")));
-      ps.setString(3, req.getParameter("image"));
-      ps.setString(4, req.getParameter("description"));
-      ps.setInt(5, Integer.parseInt(req.getParameter("categoryId")));
-      ps.setInt(6, Integer.parseInt(req.getParameter("stock")));
+      ps.setString(1, req.getParameter("name"));//day
+      ps.setInt(2, Integer.parseInt(req.getParameter("price")));//day
+      ps.setString(3, req.getParameter("image"));//
+      ps.setString(4, req.getParameter("description"));//
+      ps.setInt(5, Integer.parseInt(req.getParameter("categoryId")));//
+      ps.setInt(6, Integer.parseInt(req.getParameter("stock")));//
       ps.setInt(7, id);
       ps.executeUpdate();
     } catch (Exception e) {

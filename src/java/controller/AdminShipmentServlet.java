@@ -77,7 +77,7 @@ public class AdminShipmentServlet extends HttpServlet {
       return;
     }
     String adminName = session.getAttribute("userName") == null ? "Admin" : (String) session.getAttribute("userName");
-    int orderId = Integer.parseInt(req.getParameter("orderId"));
+    int orderId = Integer.parseInt(req.getParameter("orderId"));//day
     String carrier = req.getParameter("carrier");
     String trackingCode = req.getParameter("trackingCode");
     String status = req.getParameter("status");
