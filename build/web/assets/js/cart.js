@@ -3,10 +3,19 @@ function cartKey(){
 }
 let cart = JSON.parse(localStorage.getItem(cartKey()) || "[]");
 function saveCart(){localStorage.setItem(cartKey(), JSON.stringify(cart));}
+function basePath(){
+  return window.location.pathname.startsWith("/shopaoquan/") ? "/shopaoquan" : "";
+}
+function imgSrc(image){
+  if(!image) return "";
+  if(image.startsWith("http")) return image;
+  let file = image.split("/").pop();
+  return basePath() + "/assets/images/" + file;
+}
 function addToCart(id, name, price, image, size){
   if(!window.isLoggedIn){
     showToast("Bạn cần đăng nhập để thêm vào giỏ hàng");
-    setTimeout(function(){ window.location.href = "/shopaoquan/login"; }, 800);
+    setTimeout(function(){ window.location.href = basePath() + "/login"; }, 800);
     return;
   }
   size = size || "M";
@@ -49,7 +58,7 @@ function renderCart(){
   else{
     list.innerHTML = cart.map(i => `
       <div class="cart-item">
-        <img src="${i.image}" alt="${i.name}">
+        <img src="${imgSrc(i.image)}" alt="${i.name}">
         <div style="flex:1">
           <b>${i.name}</b><br>
           <span>Size: ${i.size}</span><br>

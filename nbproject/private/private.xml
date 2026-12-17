@@ -3,88 +3,29 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/index.html</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/assets/css/style.css</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/assets/css/admin.css</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/assets/js/cart.js</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/assets/js/shop.js</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/inc/header.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/inc/navbar.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/inc/jumbotron.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/inc/body.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/inc/footer.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/inc/_login.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/views/home.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/views/product-detail.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/views/cart.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/views/checkout.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/views/login.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/views/register.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/views/insert.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/views/favorites.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/views/orders.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/views/order-detail.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/admin/admin-header.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/admin/admin-footer.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/admin/dashboard.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/admin/products.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/admin/categories.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/admin/orders.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/admin/users.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/model/User.java</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/data/dao/Database.java</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/AdminShipmentServlet.java</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/AIAssistant.java</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/views/forgot-password.jsp</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/model/Review.java</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/ChatServlet.java</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/CancelOrderServlet.java</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/ReturnOrderServlet.java</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/ReviewServlet.java</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/NotificationServlet.java</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/OutfitServlet.java</file>
             <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/LoginServlet.java</file>
             <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/LogoutServlet.java</file>
             <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/HomeServlet.java</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/model/Category.java</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/model/Product.java</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/index.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/RegisterServlet.java</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/CheckoutServlet.java</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/model/Order.java</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/MyOrdersServlet.java</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/model/OrderDetail.java</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/model/CartItem.java</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/OrderDetailServlet.java</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/InsertProductServlet.java</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/AdminUserServlet.java</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/ProductDetailServlet.java</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/ReviewServlet.java</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/CancelOrderServlet.java</file>
             <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/AdminDashboardServlet.java</file>
             <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/AdminProductServlet.java</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/InsertProductServlet.java</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/AdminEditProductServlet.java</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/AdminDeleteProductServlet.java</file>
             <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/AdminCategoryServlet.java</file>
             <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/AdminOrderServlet.java</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/AdminEditProductServlet.java</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/admin/edit-product.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/ChatServlet.java</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/AdminChatServlet.java</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/admin/chat.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/ReturnOrderServlet.java</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/ChatPageServlet.java</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/views/chat.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/Shipment.java</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/AdminShipmentServlet.java</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/admin/shipments.jsp</file>
             <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/AdminReturnServlet.java</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/admin/returns.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/model/OrderStatusHistory.java</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/data/dao/OrderHistory.java</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/model/Notification.java</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/data/dao/NotificationHelper.java</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/NotificationServlet.java</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/views/notifications.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/model/ChatMessage.java</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/OutfitServlet.java</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/views/outfit.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/Dockerfile</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/start.sh</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/ProfileServlet.java</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/views/profile.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/ForgotPasswordServlet.java</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/views/forgot-password.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/AIAssistant.java</file>
-            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/model/Review.java</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/AdminUserServlet.java</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/AdminChatServlet.java</file>
         </group>
     </open-files>
 </project-private>
