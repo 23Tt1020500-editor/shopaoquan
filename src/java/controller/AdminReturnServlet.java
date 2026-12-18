@@ -68,7 +68,7 @@ public class AdminReturnServlet extends HttpServlet {
     }
     String adminName = session.getAttribute("userName") == null ? "Admin" : (String) session.getAttribute("userName");
     int orderId = Integer.parseInt(req.getParameter("orderId"));//day
-    String action = req.getParameter("action");//
+    String action = req.getParameter("action");// a
     String adminNote = req.getParameter("adminNote");//
     int refundAmount = 0;
     try { refundAmount = Integer.parseInt(req.getParameter("refundAmount")); } catch (Exception e) {}//

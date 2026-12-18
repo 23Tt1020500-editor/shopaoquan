@@ -21,27 +21,8 @@
     <label>Địa chỉ giao hàng</label>
     <input name="address" placeholder="Địa chỉ giao hàng" required>
     <label>Phương thức thanh toán</label>
-    <div class="payment-option"><input type="radio" name="payment" value="COD" checked onclick="showPay('COD')"> COD - Thanh toán khi nhận hàng</div>
-    <div class="payment-option"><input type="radio" name="payment" value="MOMO" onclick="showPay('MOMO')"> MoMo - Ví MoMo của bạn</div>
-    <div id="momo-fields" style="display:none">
-      <label>Số điện thoại ví MoMo của bạn</label>
-      <input name="momoNumber" placeholder="Ví dụ: 0901234567">
-      <p>Tiền sẽ tự động chuyển vào tài khoản shop sau khi bạn bấm Đặt hàng.</p>
-    </div>
-    <div class="payment-option"><input type="radio" name="payment" value="BANK" onclick="showPay('BANK')"> Ngân hàng - Tài khoản ngân hàng của bạn</div>
-    <div id="bank-fields" style="display:none">
-      <label>Tên ngân hàng</label>
-      <input name="bankName" placeholder="Ví dụ: Vietcombank">
-      <label>Số tài khoản của bạn</label>
-      <input name="bankNumber" placeholder="Số tài khoản ngân hàng của bạn">
-      <p>Tiền sẽ tự động chuyển vào tài khoản shop sau khi bạn bấm Đặt hàng.</p>
-    </div>
-    <script>
-    function showPay(v){
-      document.getElementById("momo-fields").style.display = v === "MOMO" ? "block" : "none";
-      document.getElementById("bank-fields").style.display = v === "BANK" ? "block" : "none";
-    }
-    </script>
+    <div class="payment-option"><input type="radio" name="payment" value="COD" checked> COD - Thanh toán khi nhận hàng</div>
+    <div class="payment-option"><input type="radio" name="payment" value="QR"> Chuyển khoản QR - Quét mã QR của shop</div>
     <label>Mã voucher</label>
     <input name="voucherCode" placeholder="Nhập mã voucher" list="voucher-list">
     <datalist id="voucher-list">
@@ -57,6 +38,16 @@
     <button class="btn-pink" type="submit">Đặt hàng</button>
   </form>
 </div>
+<div id="qr-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;align-items:center;justify-content:center">
+  <div style="background:#fff;border-radius:16px;padding:24px;max-width:340px;width:90%;text-align:center">
+    <h3 style="margin-top:0">Quét mã QR để thanh toán</h3>
+    <img src="${pageContext.request.contextPath}/assets/images/qr-thanh-toan.jpg" alt="Mã QR thanh toán của shop" style="max-width:260px;width:100%;border-radius:12px">
+    <p><b id="qr-amount"></b></p>
+    <p>Quét mã bằng app ngân hàng hoặc MoMo, chuyển đúng số tiền của đơn hàng, rồi bấm xác nhận.</p>
+    <button type="button" id="qr-confirm" class="btn-pink">Xác nhận đã thanh toán</button>
+    <button type="button" id="qr-cancel" style="margin-top:10px;background:none;border:none;color:#666;cursor:pointer">Quay lại</button>
+  </div>
+</div>
 <jsp:include page="/inc/footer.jsp"/>
 <script>
 function fillAddress(v){
@@ -68,13 +59,32 @@ function fillAddress(v){
     document.querySelector('input[name="address"]').value = parts[2];
   }
 }
-document.getElementById("checkout-form").addEventListener("submit", function(){
+let qrConfirmed = false;
+let cartAppended = false;
+document.getElementById("checkout-form").addEventListener("submit", function(e){
   let cart = JSON.parse(localStorage.getItem("cart_" + (window.currentUserId || "guest")) || "[]");
   let subtotal = cart.reduce((s,i)=>s+i.price*i.qty,0);
   document.getElementById("order-subtotal").value = subtotal;
-  cart.forEach(function(i){
-    let f = document.getElementById("checkout-form");
-    f.insertAdjacentHTML("beforeend", '<input type="hidden" name="productId" value="' + i.id + '"><input type="hidden" name="productName" value="' + i.name + '"><input type="hidden" name="price" value="' + i.price + '"><input type="hidden" name="qty" value="' + i.qty + '"><input type="hidden" name="size" value="' + i.size + '">');
-  });
+  if(!cartAppended){
+    cart.forEach(function(i){
+      let f = document.getElementById("checkout-form");
+      f.insertAdjacentHTML("beforeend", '<input type="hidden" name="productId" value="' + i.id + '"><input type="hidden" name="productName" value="' + i.name + '"><input type="hidden" name="price" value="' + i.price + '"><input type="hidden" name="qty" value="' + i.qty + '"><input type="hidden" name="size" value="' + i.size + '">');
+    });
+    cartAppended = true;
+  }
+  let pay = document.querySelector('input[name="payment"]:checked').value;
+  if(pay === "QR" && !qrConfirmed){
+    e.preventDefault();
+    document.getElementById("qr-amount").textContent = "Tạm tính tiền hàng: " + subtotal.toLocaleString("vi-VN") + "đ";
+    document.getElementById("qr-modal").style.display = "flex";
+  }
+});
+document.getElementById("qr-confirm").addEventListener("click", function(){
+  qrConfirmed = true;
+  document.getElementById("qr-modal").style.display = "none";
+  document.getElementById("checkout-form").requestSubmit();
+});
+document.getElementById("qr-cancel").addEventListener("click", function(){
+  document.getElementById("qr-modal").style.display = "none";
 });
 </script>

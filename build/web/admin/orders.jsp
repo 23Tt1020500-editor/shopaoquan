@@ -39,6 +39,7 @@
     <th style="padding:12px;text-align:left">Khách hàng</th>
     <th style="padding:12px;text-align:left">Ngày đặt</th>
     <th style="padding:12px;text-align:left">Tổng tiền</th>
+    <th style="padding:12px;text-align:left">Thanh toán</th>
     <th style="padding:12px;text-align:left">Trạng thái</th>
     <th style="padding:12px;text-align:left">Cập nhật trạng thái</th>
     <th style="padding:12px;text-align:left">Chi tiết</th>
@@ -49,6 +50,12 @@
       <td style="padding:12px;border-bottom:1px solid #E5E7EB;vertical-align:top">${o.name}<br><span style="color:#666;font-size:13px">${o.phone}</span></td>
       <td style="padding:12px;border-bottom:1px solid #E5E7EB;vertical-align:top"><fmt:formatDate value="${o.createdAt}" pattern="dd/MM/yyyy HH:mm"/></td>
       <td style="padding:12px;border-bottom:1px solid #E5E7EB;vertical-align:top"><fmt:formatNumber value="${o.total}" pattern="#,##0"/>đ</td>
+      <td style="padding:12px;border-bottom:1px solid #E5E7EB;vertical-align:top">
+        ${o.paymentMethod}
+        <c:if test="${o.paymentMethod == 'QR' && o.status == 'Chờ xác nhận'}">
+          <br><span style="color:#B45309;font-size:13px;font-weight:700">Chờ kiểm tra tiền CK</span>
+        </c:if>
+      </td>
       <td style="padding:12px;border-bottom:1px solid #E5E7EB;vertical-align:top">${o.status}</td>
       <td style="padding:12px;border-bottom:1px solid #E5E7EB;vertical-align:top">
         <c:choose>
@@ -59,6 +66,14 @@
             <span style="color:#666;font-size:13px">Xử lý ở mục Đổi trả/hoàn tiền</span>
           </c:when>
           <c:otherwise>
+            <c:if test="${o.paymentMethod == 'QR' && o.status == 'Chờ xác nhận'}">
+              <form action="${pageContext.request.contextPath}/admin/orders" method="post" style="margin-bottom:10px">
+                <input type="hidden" name="orderId" value="${o.id}">
+                <input type="hidden" name="status" value="Đã xác nhận">
+                <button type="submit" style="background:#16A34A;color:#fff;border:0;padding:10px 16px;border-radius:999px;cursor:pointer;font-weight:700;width:100%">Đã nhận tiền, xác nhận đơn hàng</button>
+                <p style="color:#666;font-size:12px;margin:6px 0 0">Kiểm tra tài khoản ngân hàng, thấy tiền vào rồi mới bấm.</p>
+              </form>
+            </c:if>
             <form action="${pageContext.request.contextPath}/admin/orders" method="post">
               <input type="hidden" name="orderId" value="${o.id}">
               <select name="status" style="padding:8px;border:1px solid #DCE8DE;border-radius:8px;margin-bottom:6px;width:100%;box-sizing:border-box">

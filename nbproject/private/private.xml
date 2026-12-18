@@ -26,6 +26,15 @@
             <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/AdminReturnServlet.java</file>
             <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/AdminUserServlet.java</file>
             <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/AdminChatServlet.java</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/assets/js/cart.js</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/web/views/outfit.jsp</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/ChatPageServlet.java</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/CheckoutServlet.java</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/ForgotPasswordServlet.java</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/ProductDetailServlet.java</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/MyOrdersServlet.java</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/RegisterServlet.java</file>
+            <file>file:/C:/Users/Admin/Documents/NetBeansProjects/shopaoquan/src/java/controller/OrderDetailServlet.java</file>
         </group>
     </open-files>
 </project-private>

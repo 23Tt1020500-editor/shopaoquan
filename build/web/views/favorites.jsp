@@ -26,7 +26,7 @@ if(!favs || favs.length === 0){
     let img = (f && typeof f.image === "string") ? f.image : "";
     let priceNum = (f && typeof f.price === "number") ? f.price : 0;
     html += '<div class="product-card">';
-    if(img) html += '<a href="/shopaoquan/product-detail?id=' + id + '"><img src="' + img + '" alt="' + name + '"></a>';
+    if(img) html += '<a href="/shopaoquan/product-detail?id=' + id + '"><img src="' + img + '" alt="' + name + '"></a>';//day
     html += '<div class="info"><h3><a href="/shopaoquan/product-detail?id=' + id + '">' + name + '</a></h3>';
     html += '<p class="price">' + price + '</p>';
     html += '<button class="btn-pink" data-id="' + id + '" data-name="' + name + '" data-price="' + priceNum + '" data-image="' + img + '" onclick="addFavToCart(this)">Thêm vào giỏ</button> ';

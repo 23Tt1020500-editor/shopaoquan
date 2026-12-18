@@ -29,7 +29,7 @@
         <div id="header-cat-menu" style="display:none;position:absolute;top:130%;left:0;background:#fff;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.20);min-width:220px;overflow:hidden;z-index:100">
           <a href="${pageContext.request.contextPath}/home" style="display:block;padding:10px 16px;color:#2E4B3A;text-decoration:none;font-weight:700">Tất cả</a>
           <c:forEach var="c" items="${categories}">
-            <a href="${pageContext.request.contextPath}/home?category=${c.id}" style="display:block;padding:10px 16px;color:#2E4B3A;text-decoration:none">${c.name}</a>
+            <a href="${pageContext.request.contextPath}/home?category=${c.id}" style="display:block;padding:10px 16px;color:#2E4B3A;text-decoration:none">${c.name}</a> 
           </c:forEach>
         </div>
       </div>
